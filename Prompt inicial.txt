@@ -1,0 +1,151 @@
+Construí la primera versión del **frontend de NEXO**, un producto digital de **Jurne Studio** para agencias y estudios creativos. Implementá una demo completa, responsive y navegable que permita probar el recorrido desde que un estudio comparte un entregable hasta que su cliente aprueba una versión o solicita cambios.
+
+Trabajá en el proyecto abierto. Si ya existe una base, revisá el stack, las rutas y los componentes y reutilizá lo que corresponda. Si el proyecto está vacío, usá **Next.js, TypeScript, Tailwind CSS y Lucide**. Si NEXO convive en el mismo repositorio con la web institucional de Jurne, agrupá sus rutas y estilos bajo `/nexo`.
+
+## 1. Qué es NEXO
+
+NEXO permite a estudios de diseño web, branding y otras disciplinas creativas **compartir entregables, recibir devoluciones y registrar aprobaciones por versión**.
+
+> Compartí una versión con tu cliente. Puede revisarla, aprobarla o pedir cambios desde un enlace, y la decisión queda registrada en el proyecto.
+
+El producto tiene dos espacios conectados:
+
+- **Panel del estudio.** Organizar clientes, proyectos y entregables. Publicar versiones y consultar revisiones pendientes, devoluciones e historial.
+- **Portal del cliente.** Consultar sus proyectos y entregables compartidos. Abrir una revisión directamente, ver la versión vigente y decidir desde el celular.
+
+**El estado se actualiza a partir de las acciones del flujo.** Publicar una versión la deja pendiente de revisión. Aprobarla o pedir cambios actualiza el detalle, los pendientes y la actividad en la misma operación. El estudio puede consultar el resultado sin volver a cargar la decisión.
+
+## 2. Alcance · Demo funcional de frontend
+
+- Implementá pantallas, navegación, formularios, validaciones y acciones con **datos ficticios**.
+- Usá un estado de aplicación compartido y persistencia local en el navegador. Los listados, contadores y timelines deben derivarse de los mismos datos.
+- Simulá el acceso, los roles, las invitaciones y los enlaces de revisión. Mostrá **Modo demo** de forma discreta y explicá que las entregas creadas localmente se pueden abrir en ese mismo navegador.
+- Incluí un acceso para entrar como estudio, abrir el portal de un cliente ficticio y recorrer una revisión puntual mediante **Ver como cliente**.
+- Incluí **Restablecer demo** con confirmación.
+- El alcance de esta entrega es frontend. Dejá fuera backend, base de datos, autenticación real, almacenamiento remoto, envío de notificaciones, integraciones, suscripciones y pagos.
+
+## 3. Dirección visual · Muy luminosa, clara y coherente con Jurne
+
+Tomá la captura de **NEXO / CONCEPTO** como referencia principal de color, luminosidad, contornos y tratamiento de superficies. Las capturas de **Jurne Studio** son referencia complementaria de tipografía, proporciones y lenguaje nacarado.
+
+La captura conceptual muestra contenido de una versión anterior. Aplicá su estética a los contenidos actuales de NEXO: **proyectos creativos, entregables, revisiones y aprobaciones**.
+
+### Paleta
+
+| Color | HEX | Uso |
+|---|---|---|
+| **Blanco** | `#FFFFFF` | Fondo dominante, tarjetas, formularios, tablas y área de revisión. |
+| **Lavanda muy pálida** | `#F4F5FD` | Sidebar, navegación y superficies secundarias sutiles. |
+| **Azul hielo** | `#E2E6FB` | Fondos de selección y reflejos nacarados. |
+| **Lavanda pastel** | `#EAE3F5` | Acento de NEXO, tab activa, detalles y fondos seleccionados. |
+| **Gris perla** | `#ECEEF2` | Bordes delicados, divisores y detalles de superficie. |
+| **Grafito** | `#42474E` | Único color para textos e iconos. Fondo del botón principal. |
+
+Construí la jerarquía con **tamaño, peso y espaciado**. Usá grafito también en textos secundarios, metadatos e iconos. Los botones principales son **grafito con texto blanco**. Los secundarios tienen superficie blanca o lavanda pálida y texto grafito. Los estados pueden usar fondos semánticos suaves, con texto grafito, etiqueta e icono. Centralizá la paleta en tokens y revisá el contraste de bordes y anillos de foco en los controles interactivos.
+
+### Aplicación del estilo
+
+- **Acceso.** Formulario claro sobre blanco y una composición lateral nacarada con formas curvas translúcidas y reflejos azul hielo y lavanda. En móvil, reducí la composición a un detalle de fondo.
+- **Panel del estudio.** Área de trabajo blanca, sidebar `#F4F5FD`, barra superior clara y tarjetas blancas de borde fino. Usá sombras difusas y pocas superficies elevadas.
+- **Portal del cliente.** Fondo blanco, navegación ligera y entregable en primer plano. Concentrá el pastel en la selección activa, los estados y detalles puntuales del marco.
+- **Glassmorphism.** Aplicalo selectivamente al acceso, la barra superior o un menú flotante. Usá superficies sólidas para tablas, formularios, comentarios y documentos.
+- **Composición.** Priorizá el espacio negativo, las alineaciones claras y los cambios de superficie muy suaves. Evitá grandes bloques de color saturado, sombras duras, gráficos de relleno y textos ornamentales.
+
+### Tipografía y UI Kit
+
+- **Syne** para la identidad y títulos editoriales puntuales.
+- **Urbanist** para navegación, títulos operativos, textos, botones, formularios y tablas.
+- Títulos principales de **30–36 px**, secciones de **22–26 px**, títulos de tarjeta de **16–18 px** y texto de interfaz de **14–16 px**. Adaptá la escala al espacio disponible.
+- Escala de espaciado de **4, 8, 12, 16, 24, 32, 48 y 64 px**. Radios de **10–12 px** en controles, **14–18 px** en tarjetas y **20–24 px** en paneles destacados.
+- Usá **Lucide** con trazos simples y nombres accesibles en los botones de solo icono.
+- Armá componentes reutilizables para botones, enlaces, inputs, textarea, selectores, tabs, badges, tarjetas, tablas, filtros, timeline, diálogos, toasts y estados vacíos. Incluí estados de interacción y validación.
+- Escribí la interfaz en **español de Argentina**, con textos breves y acciones concretas como **Compartir**, **Aprobar versión** y **Solicitar cambios**.
+
+## 4. Pantallas del estudio
+
+Usá un layout con **sidebar, barra superior y área de trabajo**. La navegación principal incluye **Inicio, Proyectos, Entregables, Clientes, Actividad y Configuración**. En móvil, convertí la sidebar en un menú accesible y adaptá los listados para evitar desbordes.
+
+| Pantalla | Contenido y acciones |
+|---|---|
+| **Acceso** | Identidad de NEXO, formulario de demostración y accesos **Entrar como estudio** y **Ver portal del cliente**. |
+| **Inicio** | Resumen de proyectos activos, entregables pendientes, cambios solicitados y aprobaciones recientes. Los indicadores enlazan a sus vistas filtradas. Debajo, mostrar los entregables que requieren atención, proyectos recientes y actividad. |
+| **Proyectos** | Buscar, filtrar, crear y editar proyectos. Incluir nombre, cliente, descripción, estado general y fecha de última actividad. Mostrar cantidad de entregables y enlace al detalle. |
+| **Detalle de proyecto** | Nombre, cliente, descripción y estado. Tabs **Resumen**, **Entregables** y **Actividad**. Destacar la próxima decisión pendiente y mostrar hitos cuando existan. Incluir **Nuevo entregable**. |
+| **Entregables** | Buscar y filtrar por cliente, proyecto y estado. Mostrar versión actual, fecha y próxima acción cuando corresponda. |
+| **Detalle de entregable** | Vista previa o enlace, proyecto, versión seleccionada, estado, indicaciones, devolución e historial. Acciones **Copiar enlace**, **Ver como cliente** y **Nueva versión** según corresponda. |
+| **Clientes** | Listar, buscar, crear y editar clientes ficticios. Mostrar contacto, empresa, proyectos asociados y estado de invitación simulada. |
+| **Actividad** | Cronología de publicaciones, versiones y decisiones. Cada evento lleva al proyecto o entregable correspondiente. |
+| **Configuración** | Editar nombre del espacio y perfil de demostración. Incluir **Restablecer demo**. Mostrá únicamente preferencias que tengan un efecto visible. |
+
+### Crear y publicar entregables
+
+1. Empezar desde un proyecto o desde **Entregables**. Si el proyecto ya está seleccionado, precargarlo.
+2. Cargar nombre, indicaciones para el cliente y contenido. Permitir elegir un archivo de muestra local o ingresar un enlace externo.
+3. Ofrecer **Guardar borrador** y **Publicar versión**. Permitir editar y publicar un borrador más adelante.
+4. Al publicar, crear `v1`, pasar a **Pendiente de revisión** y registrar la publicación en la actividad.
+5. Mostrar confirmación con **Copiar enlace** y **Ver como cliente**. El enlace abre directamente la versión compartida.
+
+Incluí piezas de muestra coherentes con la demo, como una propuesta de identidad o el diseño de una landing. Si un contenido externo no se puede incrustar, mostrá **Abrir entregable** en una pestaña nueva y mantené las acciones de revisión disponibles en NEXO.
+
+### Publicar una nueva versión
+
+Permití publicar `v2`, `v3` y nuevas rondas desde el detalle. Cada versión conserva su contenido asociado, fecha y decisión. Al publicar, la nueva versión queda **Pendiente de revisión**. Las anteriores se pueden consultar como historial. Cuando se use un enlace externo editable, mostrá el identificador de ronda y registrá la decisión sobre la versión correspondiente en NEXO.
+
+## 5. Portal del cliente
+
+Usá navegación corta, con el logo de NEXO, el nombre del estudio y acceso a **Mis proyectos**. Para la demo, filtrá la experiencia por el cliente seleccionado. Mostrá solo proyectos, entregas y actividad compartidos con ese cliente.
+
+| Pantalla | Contenido y acciones |
+|---|---|
+| **Inicio del cliente** | Revisiones pendientes primero y proyectos debajo. Destacar qué acción requiere su atención. |
+| **Detalle de proyecto** | Entregables compartidos, estado de cada uno, actividad visible y próximos pasos. |
+| **Revisión directa** | Pieza en primer plano, nombre y número de versión, indicaciones del estudio, fecha y acciones **Aprobar versión** y **Solicitar cambios**. |
+| **Resultado de la revisión** | Confirmación de la acción, versión, estado actualizado y enlace para volver al proyecto. |
+| **Enlace inválido, entrega indisponible o versión anterior** | Feedback claro. Si se abre una versión anterior, mostrar su historial y facilitar el acceso a la versión vigente cuando corresponda. |
+
+### Acciones de revisión
+
+- **Aprobar versión.** Mostrar una confirmación con el nombre y número de versión. Registrar quién aprobó, cuándo y qué versión aprobó.
+- **Solicitar cambios.** Pedir una devolución obligatoria en un campo con etiqueta visible. Guardar el comentario con la decisión y mostrarlo en el detalle y la actividad del estudio.
+- **Consultar historial.** Mostrar la versión anterior y su decisión. Las acciones de decisión se ofrecen en la versión vigente mientras esté pendiente.
+- Después de decidir, actualizar el panel del estudio y el portal. Evitar registros duplicados por doble clic, navegación o recarga.
+
+## 6. Datos, estados y rutas
+
+Usá como entidades mínimas **estudio, integrante, cliente, proyecto, entregable, versión, decisión y evento de actividad**. Mantené separado el estado general del proyecto de la revisión de cada versión.
+
+| Estado de revisión | Condición |
+|---|---|
+| **Borrador** | Entregable guardado, pendiente de publicación y visible en el panel del estudio. |
+| **Pendiente de revisión** | Versión publicada que espera una decisión del cliente. |
+| **Cambios solicitados** | Versión con una devolución registrada. |
+| **Aprobado** | Versión confirmada por el cliente. |
+
+Incluí datos ficticios que representen los cuatro estados. Usá casos como **Rediseño web editorial**, **Identidad visual para una marca de café** y **Landing de lanzamiento**. Agregá al menos un entregable con dos versiones y una decisión previa. Incluí más de un cliente para probar las vistas correspondientes.
+
+Proponé rutas legibles como `/acceso`, `/estudio/proyectos`, `/estudio/proyectos/[id]`, `/estudio/entregables/[id]`, `/portal`, `/portal/proyectos/[id]` y `/revision/[token]`. Adaptalas al proyecto existente y verificá que funcionen al navegar y al recargar.
+
+## 7. Responsive, accesibilidad y movimiento
+
+- Validá los layouts en **360, 390, 768 y 1440 px**.
+- Priorizá la **revisión directa desde el celular**. Dejá espacio para la pieza, las indicaciones y las acciones. Evitá que botones fijos tapen el contenido o interfieran con el teclado.
+- Usá estructura semántica, labels visibles, foco claro, navegación por teclado y estados identificables con texto. Gestioná el foco en modales y permití cerrarlos con `Escape`.
+- Aplicá movimiento sutil en tabs, menús, diálogos, confirmaciones y actualizaciones de estado. Usá **120–180 ms** para microinteracciones y **180–280 ms** para paneles. Respetá `prefers-reduced-motion`.
+- Cubrí búsqueda sin resultados, errores de formulario, proyectos vacíos, portal sin pendientes, enlaces inválidos y fallas de vista previa.
+
+## 8. Qué tiene que funcionar al entregar
+
+Verificá este recorrido de punta a punta desde la interfaz:
+
+1. Entrar como estudio y abrir un proyecto.
+2. Crear un entregable, guardarlo como borrador y publicar `v1`.
+3. Abrir su enlace de revisión como cliente y probar el flujo en ancho móvil.
+4. Solicitar cambios y verificar la devolución y el estado en el panel del estudio.
+5. Publicar `v2` y comprobar que `v1` conserva su historial.
+6. Aprobar `v2` y verificar el resultado en el portal, el detalle, Inicio y Actividad.
+7. Recargar y comprobar que el estado se conserva.
+8. Comprobar los menús, botones, filtros, rutas directas y el reinicio de la demo.
+
+En esta iteración, dejá para más adelante el chat, las anotaciones sobre piezas, la comparación visual de versiones y la gestión avanzada de tareas. Al terminar, indicá brevemente cómo ejecutar el proyecto y desde qué ruta iniciar la demo.
+
+**Criterio visual final.** El acceso, el panel y el portal tienen que verse **muy blancos, luminosos y claros**, con grafito para toda la información y azul hielo y lavanda como matices suaves. La referencia de estilo es la captura de NEXO y la experiencia que se tiene que poder probar es **compartir → revisar → decidir → consultar el resultado**.
