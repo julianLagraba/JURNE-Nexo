@@ -49,7 +49,7 @@ export function EstadoVersionBadge({ estado }: { estado: EstadoVersion }) {
 }
 
 const varianteProyecto: Record<EstadoProyecto, Variante> = {
-  activo: "azul",
+  activo: "verde",
   pausado: "ambar",
   finalizado: "gris",
 };

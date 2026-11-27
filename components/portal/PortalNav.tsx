@@ -14,7 +14,7 @@ export function PortalNav() {
   const cliente = data.clientes.find((c) => c.id === config.clientePortalId);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-gris-perla bg-white/85 backdrop-blur">
+    <header className="portal-nav sticky top-0 z-30 border-b border-gris-perla bg-white/85 backdrop-blur">
       <div className="mx-auto flex h-16 w-full max-w-4xl items-center gap-3 px-4 sm:px-6">
         <Link href="/portal" aria-label="Inicio del portal">
           <Logo size="sm" />

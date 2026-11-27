@@ -66,6 +66,218 @@ body {
   letter-spacing: -0.02em;
 }
 
+/* Rediseño aislado de la pantalla de acceso */
+.acceso-page {
+  color: #42474e;
+  background:
+    radial-gradient(ellipse at 72% 48%, rgba(226, 230, 251, .36), transparent 42%),
+    linear-gradient(105deg, #fff 0%, #fff 41%, #fcfbff 70%, #fff 100%);
+}
+.acceso-page :is(p, span, label, input, button, svg) { color: #42474e; }
+.acceso-page > .relative {
+  z-index: 1;
+}
+.acceso-form-surface {
+  position: relative;
+  padding: 1.5rem;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 28px;
+  background: rgba(255,255,255,.72);
+  box-shadow: 0 24px 80px rgba(184, 176, 214, .12);
+  backdrop-filter: blur(18px);
+}
+.acceso-composition {
+  background: linear-gradient(135deg, #fff 0%, #f9faff 44%, #fbf7ff 100%);
+}
+.acceso-orb { filter: blur(42px); opacity: .8; }
+.acceso-orb-blue { background: radial-gradient(circle, #e2e6fb 0%, rgba(226,230,251,.15) 70%, transparent 100%); }
+.acceso-orb-lilac { background: radial-gradient(circle, #eadff7 0%, rgba(234,223,247,.18) 67%, transparent 100%); }
+.acceso-orb-pearl { background: radial-gradient(circle, #f8e3eb 0%, rgba(248,227,235,.12) 68%, transparent 100%); }
+.acceso-ribbon {
+  border: 1px solid rgba(255,255,255,.96);
+  background: linear-gradient(132deg, rgba(255,255,255,.62) 5%, rgba(226,230,251,.34) 30%, rgba(255,255,255,.76) 48%, rgba(234,227,245,.43) 72%, rgba(255,255,255,.78));
+  box-shadow: inset 2px 2px 12px rgba(255,255,255,.95), inset -8px -4px 24px rgba(208,195,239,.22), 0 18px 55px rgba(191,180,220,.15);
+  backdrop-filter: blur(3px) saturate(150%);
+}
+.acceso-ribbon-one { border-radius: 48% 52% 61% 39% / 40% 42% 58% 60%; }
+.acceso-ribbon-two { border-radius: 58% 42% 44% 56% / 50% 60% 40% 50%; }
+.acceso-ribbon-three { border-radius: 45% 55% 62% 38% / 42% 48% 52% 58%; }
+.acceso-composition > .relative > div:first-child { position: relative; z-index: 1; }
+.acceso-composition .shadow-card {
+  position: relative;
+  z-index: 1;
+  border-color: rgba(255,255,255,.96);
+  background: rgba(255,255,255,.74);
+  box-shadow: 0 20px 50px rgba(184,170,220,.22), inset 0 1px rgba(255,255,255,.95);
+  backdrop-filter: blur(22px) saturate(150%);
+}
+.acceso-page form > button:first-of-type {
+  color: #42474e !important;
+  border: 1px solid rgba(255,255,255,.95) !important;
+  background: linear-gradient(110deg, #e2e6fb, #f8f4ff 52%, #eae3f5) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.95), 0 8px 24px rgba(190,181,224,.24) !important;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+.acceso-page form > button:first-of-type:hover {
+  transform: translateY(-1px);
+  filter: saturate(1.12);
+  box-shadow: inset 0 1px white, 0 12px 30px rgba(190,181,224,.34) !important;
+}
+.acceso-page form > button:nth-of-type(2) {
+  color: #42474e !important;
+  border: 1px solid rgba(211,198,235,.9) !important;
+  background: rgba(255,255,255,.74) !important;
+}
+.acceso-page input { color: #42474e !important; }
+.acceso-page input::placeholder { color: #42474e !important; opacity: .58; }
+.acceso-mobile-glow { z-index: -1; }
+.acceso-ribbon-mobile { border-radius: 48% 52% 58% 42% / 42% 47% 53% 58%; }
+@media (max-width: 1023px) {
+  .acceso-form-surface { padding: 1.25rem 0; background: rgba(255,255,255,.56); }
+}
+
+/* Sistema visual Jurne para el estudio y el portal */
+.nexo-workspace,
+.nexo-portal {
+  position: relative;
+  isolation: isolate;
+  color: #42474e;
+  background:
+    radial-gradient(ellipse at 86% 4%, rgba(234,227,245,.54), transparent 30rem),
+    radial-gradient(ellipse at 35% 38%, rgba(226,230,251,.34), transparent 35rem),
+    linear-gradient(135deg, #fff 0%, #fcfbff 56%, #fff 100%);
+}
+.nexo-workspace::before,
+.nexo-portal::before {
+  position: absolute;
+  z-index: -1;
+  top: 7rem;
+  right: -7rem;
+  width: 28rem;
+  height: 42rem;
+  content: "";
+  pointer-events: none;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 48% 52% 62% 38% / 42% 45% 55% 58%;
+  background: linear-gradient(145deg, rgba(255,255,255,.26), rgba(226,230,251,.18) 38%, rgba(234,227,245,.24) 72%, rgba(255,255,255,.4));
+  box-shadow: inset 2px 2px 15px rgba(255,255,255,.8), 0 16px 65px rgba(190,180,220,.09);
+  transform: rotate(22deg);
+}
+.workspace-sidebar {
+  border-color: rgba(224,219,236,.72);
+  background:
+    radial-gradient(ellipse at 5% 0%, rgba(226,230,251,.72), transparent 23rem),
+    linear-gradient(160deg, rgba(255,255,255,.96), rgba(250,248,255,.94));
+  box-shadow: 10px 0 40px rgba(174,165,203,.06);
+}
+.workspace-sidebar [aria-current="page"] {
+  border: 1px solid #42474e;
+  background: linear-gradient(112deg, #dce3fb, #eee7f7 54%, #e4d9f0);
+  box-shadow: inset 0 1px rgba(255,255,255,.95), 0 7px 20px rgba(160,145,194,.2);
+}
+.workspace-action {
+  color: #42474e !important;
+  border: 1px solid #42474e !important;
+  background: linear-gradient(112deg, #dce3fb, #eee7f7 54%, #e4d9f0) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.95), 0 7px 20px rgba(160,145,194,.2);
+}
+.workspace-topbar,
+.portal-nav {
+  border-color: rgba(224,219,236,.72);
+  background: rgba(255,255,255,.76);
+  box-shadow: 0 8px 30px rgba(177,168,204,.07);
+  backdrop-filter: blur(20px) saturate(145%);
+}
+.workspace-main,
+.portal-main {
+  position: relative;
+  z-index: 1;
+}
+.nexo-workspace .titulo-editorial,
+.nexo-portal .titulo-editorial {
+  color: #42474e;
+  letter-spacing: -.035em;
+}
+.nexo-workspace .rounded-card,
+.nexo-portal .rounded-card {
+  border-color: rgba(255,255,255,.96);
+  background-color: rgba(255,255,255,.82);
+  box-shadow: 0 12px 38px rgba(166,155,198,.10), inset 0 1px rgba(255,255,255,.98);
+  backdrop-filter: blur(16px) saturate(135%);
+  transition: box-shadow .22s ease, transform .22s ease, border-color .22s ease;
+}
+.nexo-workspace .rounded-card:hover,
+.nexo-portal .rounded-card:hover {
+  border-color: rgba(218,207,239,.9);
+  box-shadow: 0 16px 42px rgba(166,155,198,.15), inset 0 1px rgba(255,255,255,.98);
+}
+.nexo-workspace .rounded-card .border-b,
+.nexo-portal .rounded-card .border-b {
+  border-color: rgba(226,222,237,.76);
+}
+.nexo-workspace button[class*="bg-grafito"],
+.nexo-workspace a[class*="bg-grafito"],
+.nexo-portal button[class*="bg-grafito"],
+.nexo-portal a[class*="bg-grafito"] {
+  color: #42474e;
+  border: 1px solid #42474e;
+  background: linear-gradient(112deg, #dce3fb, #eee7f7 54%, #e4d9f0);
+  box-shadow: inset 0 1px rgba(255,255,255,.95), 0 7px 20px rgba(160,145,194,.24);
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+.nexo-workspace button[class*="bg-lavanda-palida"],
+.nexo-workspace a[class*="bg-lavanda-palida"],
+.nexo-portal button[class*="bg-lavanda-palida"],
+.nexo-portal a[class*="bg-lavanda-palida"] {
+  border: 1px solid rgba(196,185,220,.88);
+  background: linear-gradient(115deg, #f0edfa, #e6e9fa);
+  box-shadow: inset 0 1px rgba(255,255,255,.95), 0 4px 14px rgba(160,145,194,.13);
+}
+.nexo-workspace button[class*="border-gris-perla"],
+.nexo-workspace a[class*="border-gris-perla"],
+.nexo-portal button[class*="border-gris-perla"],
+.nexo-portal a[class*="border-gris-perla"] {
+  border-color: #c9bfdf;
+}
+.nexo-workspace button[class*="bg-grafito"]:hover,
+.nexo-workspace a[class*="bg-grafito"]:hover,
+.nexo-portal button[class*="bg-grafito"]:hover,
+.nexo-portal a[class*="bg-grafito"]:hover {
+  transform: translateY(-1px);
+  filter: saturate(1.12);
+  box-shadow: inset 0 1px white, 0 11px 28px rgba(190,181,224,.3);
+}
+.nexo-workspace :is(input, select, textarea),
+.nexo-portal :is(input, select, textarea) {
+  border-color: rgba(209,204,222,.82);
+  background-color: rgba(255,255,255,.84);
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.nexo-workspace :is(input, select, textarea):focus,
+.nexo-portal :is(input, select, textarea):focus {
+  border-color: #bdb3d8;
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(226,230,251,.62);
+  outline: none;
+}
+.nexo-workspace table tbody tr,
+.nexo-portal table tbody tr {
+  transition: background-color .16s ease;
+}
+.nexo-workspace table tbody tr:hover,
+.nexo-portal table tbody tr:hover {
+  background-color: rgba(234,227,245,.24);
+}
+@media (max-width: 640px) {
+  .nexo-workspace::before,
+  .nexo-portal::before {
+    top: 4rem;
+    right: -13rem;
+    width: 22rem;
+    height: 32rem;
+  }
+}
+
 /* Movimiento respetuoso */
 @media (prefers-reduced-motion: reduce) {
   *,

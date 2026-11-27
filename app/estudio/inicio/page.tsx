@@ -68,9 +68,12 @@ export default function InicioPage() {
   const cambios = data.entregables.filter(
     (e) => estadoEntregable(e) === "cambios",
   );
+  const borradores = data.entregables.filter(
+    (e) => estadoEntregable(e) === "borrador",
+  );
   const aprobaciones = data.decisiones.filter((d) => d.tipo === "aprobado");
 
-  const requierenAtencion = [...pendientes, ...cambios].sort(
+  const requierenAtencion = [...pendientes, ...cambios, ...borradores].sort(
     (a, b) => +new Date(b.updatedAt) - +new Date(a.updatedAt),
   );
   const proyectosRecientes = [...data.proyectos]
@@ -126,7 +129,7 @@ export default function InicioPage() {
                 Requieren atención
               </h2>
               <p className="text-sm text-grafito-suave">
-                Entregables que esperan una decisión o una devolución.
+                Entregables que esperan una decisión o necesitan una acción del estudio.
               </p>
             </div>
           </CardHeader>

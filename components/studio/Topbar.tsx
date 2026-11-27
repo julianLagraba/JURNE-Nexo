@@ -13,7 +13,7 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
   );
 
   return (
-    <header className="glass sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-gris-perla px-4 sm:px-6">
+    <header className="workspace-topbar glass sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-gris-perla px-4 sm:px-6">
       <button
         type="button"
         onClick={onMenu}
@@ -32,7 +32,7 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
 
       <Link
         href="/portal"
-        className="hidden items-center gap-2 rounded-control border border-gris-perla bg-white px-3.5 py-2 text-sm font-medium text-grafito transition-colors hover:bg-lavanda-palida/50 sm:inline-flex"
+        className="workspace-action hidden items-center gap-2 rounded-control px-3.5 py-2 text-sm font-medium transition-colors sm:inline-flex"
       >
         <Eye size={16} strokeWidth={2} aria-hidden="true" />
         Ver como cliente

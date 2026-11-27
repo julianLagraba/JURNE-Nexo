@@ -43,7 +43,7 @@ export default function PortalInicioPage() {
     <div className="flex flex-col gap-8">
       <div>
         <h1 className="titulo-editorial text-2xl sm:text-[30px] leading-tight">
-          Hola, {cliente.nombre.split(" ")[0]} 👋
+          Hola, {cliente.nombre.split(" ")[0]}
         </h1>
         <p className="mt-1 text-sm text-grafito-suave">
           {cliente.empresa} · Tenés{" "}

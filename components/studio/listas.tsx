@@ -85,7 +85,7 @@ export function FilaProyecto({
   return (
     <Link
       href={`/estudio/proyectos/${proyecto.id}`}
-      className="group flex items-center gap-3 border-b border-gris-perla px-4 py-4 transition-colors last:border-0 hover:bg-lavanda-palida/40 sm:px-5"
+      className="group flex items-center gap-3 border-b border-gris-perla bg-white px-4 py-4 transition-colors last:border-0 hover:bg-white sm:px-5"
     >
       {cliente && <Avatar nombre={cliente.empresa} id={cliente.id} size="md" />}
       <div className="min-w-0 flex-1">
@@ -130,7 +130,7 @@ export function FilaEntregable({ entregable }: { entregable: Entregable }) {
   return (
     <Link
       href={`/estudio/entregables/${entregable.id}`}
-      className="group flex items-center gap-3 border-b border-gris-perla px-4 py-4 transition-colors last:border-0 hover:bg-lavanda-palida/40 sm:px-5"
+      className="group flex items-center gap-3 border-b border-gris-perla bg-white px-4 py-4 transition-colors last:border-0 hover:bg-white sm:px-5"
     >
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between gap-2">
@@ -180,7 +180,7 @@ export function FilaCliente({
   const proyectos = data.proyectos.filter((p) => p.clienteId === cliente.id);
 
   return (
-    <div className="flex items-center gap-3 border-b border-gris-perla px-4 py-4 transition-colors last:border-0 hover:bg-lavanda-palida/40 sm:px-5">
+    <div className="flex items-center gap-3 border-b border-gris-perla bg-white px-4 py-4 transition-colors last:border-0 hover:bg-white sm:px-5">
       <Avatar nombre={cliente.empresa} id={cliente.id} size="md" />
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between gap-2">

@@ -7,9 +7,9 @@ export default function PortalLayout({
   children: ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="nexo-portal min-h-screen bg-white">
       <PortalNav />
-      <main className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6">
+      <main className="portal-main mx-auto w-full max-w-4xl px-4 py-8 sm:px-6">
         {children}
       </main>
     </div>

@@ -33,7 +33,7 @@ export function Avatar({
     <span
       aria-hidden="true"
       className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-full font-semibold",
+        "inline-flex shrink-0 items-center justify-center rounded-full text-center leading-none font-semibold",
         tonoDe(id),
         sizes[size],
         className,

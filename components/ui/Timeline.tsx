@@ -44,7 +44,7 @@ export function Timeline({ items }: { items: TimelineItem[] }) {
             {item.href ? (
               <Link
                 href={item.href}
-                className="group flex w-full gap-3 rounded-control -m-1 p-1 transition-colors hover:bg-lavanda-palida/50"
+                className="group flex w-full gap-3 rounded-control -m-1 bg-white p-1 transition-colors hover:bg-white"
               >
                 {cuerpo}
               </Link>
