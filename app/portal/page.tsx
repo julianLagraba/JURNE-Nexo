@@ -97,7 +97,7 @@ export default function PortalInicioPage() {
                     <Link
                       key={p.id}
                       href={`/portal/proyectos/${p.id}`}
-                      className="group flex items-center gap-3 border-b border-gris-perla px-5 py-4 transition-colors last:border-0 hover:bg-lavanda-palida/40"
+                      className="group flex items-center gap-3 border-b border-gris-perla bg-white px-5 py-4 transition-colors last:border-0 hover:bg-white"
                     >
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-lavanda-palida text-grafito">
                         <FolderKanban size={18} strokeWidth={2} />

@@ -201,9 +201,9 @@ body {
 .nexo-workspace .rounded-card,
 .nexo-portal .rounded-card {
   border-color: rgba(255,255,255,.96);
-  background-color: rgba(255,255,255,.82);
+  background-color: #fff;
   box-shadow: 0 12px 38px rgba(166,155,198,.10), inset 0 1px rgba(255,255,255,.98);
-  backdrop-filter: blur(16px) saturate(135%);
+  backdrop-filter: none;
   transition: box-shadow .22s ease, transform .22s ease, border-color .22s ease;
 }
 .nexo-workspace .rounded-card:hover,
